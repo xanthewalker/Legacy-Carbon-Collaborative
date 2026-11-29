@@ -19,7 +19,7 @@ This repository contains:
 - the **archived dataset** and data dictionary that the pipeline produces
 - the **analysis**, which reproduces every statistic, figure, and table in the manuscript from the archived dataset
 
-**If you only want the data or the manuscript results**, use `data/LCC_LegacyCarbon_archive.csv` and run `code/02_LCC_analysis_final.Rmd`. You don't need to run the pipeline.
+**If you only want the data or the manuscript results**, use `LCC_LegacyCarbon_archive.csv` and run `02_LCC_analysis_final.Rmd`. You don't need to run the pipeline.
 
 ## Repository contents
 
@@ -27,17 +27,15 @@ This repository contains:
 .
 ├── README.md
 ├── LICENSE
-├── code/
-│   ├── 01_LCC_pipeline.Rmd   # radiocarbon ages, C pools, legacy C -> archived dataset + dictionary
-│   └── 02_LCC_analysis.Rmd   # all manuscript statistics, figures, and tables
-├── data/
-│   ├── LCC_LegacyCarbon_archive.csv                    # archived profile-level dataset (pipeline output; analysis input)
-│   ├── LCC_LegacyCarbon_archive_data_dictionary.csv    # column definitions, units, and groups
-│   └── pipeline_inputs/
-│       ├── LCC_site_input.csv                          # site-level data, one row per soil profile
-│       ├── LCC_14C_long_clean.csv             # radiocarbon measurements, one row per sample
-│       └── LCC_Soil_CN_clean.csv                       # depth-wise soil C, N, and bulk density
-└── outputs/                                            # created when the code is run (not tracked)
+├── 01_LCC_pipeline_final.Rmd                    # radiocarbon ages, C pools, legacy C -> archive + dictionary
+├── 02_LCC_analysis_final.Rmd                    # all manuscript statistics, figures, and tables
+├── LCC_LegacyCarbon_archive.csv                 # archived profile-level dataset (pipeline output; analysis input)
+├── LCC_LegacyCarbon_archive_data_dictionary.csv # column definitions, units, and groups
+├── LCC_site_input.csv                           # pipeline input: site-level data, one row per profile
+├── LCC_14C_long_clean.csv                       # pipeline input: radiocarbon measurements, one row per sample
+├── LCC_Soil_CN_clean.csv                        # pipeline input: depth-wise soil C, N, bulk density
+├── LCC_soil_age_clean.csv                       # intermediate pipeline output: sample-level assigned ages
+└── outputs/                                     # created when the code is run (not tracked)
 ```
 
 ## Data
@@ -82,7 +80,7 @@ The pipeline:
 
 ### `02_LCC_analysis.Rmd`: reproducing the manuscript results
 
-This file reads only `data/LCC_LegacyCarbon_archive.csv`.
+This file reads only `LCC_LegacyCarbon_archive.csv`.
 
 | Section | Manuscript item |
 |---|---|
@@ -103,9 +101,9 @@ Models are fit with `glmmTMB`. Residual diagnostics (DHARMa) appear in tabs in t
 
 Clone or download the repository and open it as an RStudio project, so that paths resolve from the repository root.
 
-**Manuscript results only:** knit `code/02_LCC_analysis.Rmd`. Figures go to `outputs/figures/` and Word tables to `outputs/tables/`. Set `save_outputs = FALSE` in the YAML header to knit without writing files.
+**Manuscript results only:** knit `02_LCC_analysis_final.Rmd`. Figures go to `outputs/figures/` and Word tables to `outputs/tables/`. Set `save_outputs = FALSE` in the YAML header to knit without writing files.
 
-**Full rebuild:** knit `01_LCC_pipeline.Rmd`, then `02_LCC_analysis.Rmd`. The archive written by `01` should match the one in `data/`.
+**Full rebuild:** knit `01_LCC_pipeline_final.Rmd`, then `02_LCC_analysis_final.Rmd`. The archive written by `01` should match 'LCC_LegacyCarbon_archive.csv'
 
 ## Requirements
 
