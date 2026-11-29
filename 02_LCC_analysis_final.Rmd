@@ -3,7 +3,7 @@ title: "Legacy Carbon Collaborative — Manuscript Analyses"
 author: "Xanthe Walker"
 date: "`r format(Sys.Date(), '%d %B %Y')`"
 params:
-  data_dir: "C:/Users/xjw5/OneDrive - Northern Arizona University/NAU/Alaska - Leg C/Data/Legacy Carbon Collaborative"
+  data_dir: "."
   out_dir: "outputs"        # relative to data_dir; figures/ and tables/ are created inside
   save_outputs: true        # set false to knit without writing figures/tables to disk
 output:
