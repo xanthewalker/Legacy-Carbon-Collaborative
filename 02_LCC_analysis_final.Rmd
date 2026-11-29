@@ -86,7 +86,7 @@ if (params$save_outputs) {
 Data are read from the archive and restricted to `included_in_analysis == TRUE`. 
 
 ```{r load}
-setwd("C:/Users/xjw5/OneDrive - Northern Arizona University/NAU/Alaska - Leg C/Data/Legacy Carbon Collaborative")
+#setwd("C:/Users/xjw5/OneDrive - Northern Arizona University/NAU/Alaska - Leg C/Data/Legacy Carbon Collaborative")
 dat_archive <- read.csv("LCC_LegacyCarbon_archive.csv")
 dat_raw     <- dat_archive %>% filter(included_in_analysis == TRUE)
 
