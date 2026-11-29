@@ -7,6 +7,7 @@ Data and R code for:
 **Archived release (cite this):** [DOI — add after release]
 **Contact:** Xanthe J. Walker, xanthe.walker@nau.edu
 
+Code: MIT licence (see LICENSE). Data: CC BY 4.0.
 ---
 
 ## Overview
@@ -43,7 +44,7 @@ This repository contains:
 ### `LCC_LegacyCarbon_archive.csv`
 
 - **258 soil profiles × 91 columns.** One row per radiocarbon-dated soil profile (`soilID`).
-- `included_in_analysis = TRUE` marks the [224] profiles used in the manuscript. The other profiles are kept for completeness, and `exclusion_reason` says why each was excluded.
+- `included_in_analysis = TRUE` marks the 224 profiles used in the manuscript. The other profiles are kept for completeness, and `exclusion_reason` says why each was excluded.
 - Eight profiles contributed by Parisien from unburned stands, or from fires more than 20 years before sampling, are archived but not used in the manuscript.
 - Column groups:
   - Identification
@@ -66,7 +67,7 @@ Gives the group, units, and description for every column in the archive.
 
 ## Code
 
-### `01_LCC_pipeline.Rmd`: building the archived dataset
+### `01_LCC_pipeline_final.Rmd`: building the archived dataset
 
 The pipeline:
 
@@ -78,7 +79,7 @@ The pipeline:
 6. writes the archive and data dictionary
 
 
-### `02_LCC_analysis.Rmd`: reproducing the manuscript results
+### `02_LCC_analysis_final.Rmd`: reproducing the manuscript results
 
 This file reads only `LCC_LegacyCarbon_archive.csv`.
 
@@ -126,7 +127,6 @@ install.packages(c(
 
 If you use these data or code, please cite the paper and the archived release:
 
-> Walker, X. J. et al. ([year]). 
 > Walker, X. J. et al. ([year]). Data and code for "[Title]". [DOI]
 
 Claude (Opus 5.5; Anthropic) was used to assist with reviewing and restructuring R code for data processing and analysis, and with drafting code documentation. All code and outputs were reviewed, tested, and verified by the authors, who take full responsibility for the content.
