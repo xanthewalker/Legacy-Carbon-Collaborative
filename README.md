@@ -19,7 +19,7 @@ This repository contains:
 - the **archived dataset** and data dictionary that the pipeline produces
 - the **analysis**, which reproduces every statistic, figure, and table in the manuscript from the archived dataset
 
-**If you only want the data or the manuscript results**, use `data/LCC_LegacyCarbon_archive.csv` and run `code/02_LCC_analysis.Rmd`. You don't need to run the pipeline.
+**If you only want the data or the manuscript results**, use `data/LCC_LegacyCarbon_archive.csv` and run `code/02_LCC_analysis_final.Rmd`. You don't need to run the pipeline.
 
 ## Repository contents
 
@@ -63,7 +63,7 @@ Gives the group, units, and description for every column in the archive.
 ### Pipeline inputs
 
 - **`LCC_site_input.csv`**: one row per soil profile. It contains site metadata harmonized across the contributing groups, climate (MAT, MAP, tree cover), measured SOL C pools and combustion where available, and the ForestGroup, moisture, and age classifications.
-- **`LCC_14C_long_clean_08262025.csv`**: individual radiocarbon measurements (F14C, Δ14C, depth, and section) for each profile.
+- **`LCC_14C_long_clean.csv`**: individual radiocarbon measurements (F14C, Δ14C, depth, and section) for each profile.
 - **`LCC_Soil_CN_clean.csv`**: depth-wise soil carbon, nitrogen, and bulk density for each profile.
 
 ## Code
