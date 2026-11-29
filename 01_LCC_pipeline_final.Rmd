@@ -14,7 +14,7 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
                       fig.width = 10, fig.height = 6)
 
-knitr::opts_knit$set(root.dir = "C:/Users/xjw5/OneDrive - Northern Arizona University/NAU/Alaska - Leg C/Data/Legacy Carbon Collaborative")
+#knitr::opts_knit$set(root.dir = "C:/Users/xjw5/OneDrive - Northern Arizona University/NAU/Alaska - Leg C/Data/Legacy Carbon Collaborative")
 
 rm(list = ls())
 
@@ -1669,7 +1669,7 @@ if (length(missing_cols) > 0)
   stop("Expected archive columns not found (did every section in 6 run?): ",
        paste(missing_cols, collapse = ", "))
 
-write_csv(CN_archive, "LCC_LegacyCarbon_archive_new9.csv")
+write_csv(CN_archive, "LCC_LegacyCarbon_archive.csv")
 cat("Final archive:", nrow(CN_archive), "rows,", ncol(CN_archive), "columns\n")
 cat("  Included in analysis:  ", sum(CN_archive$included_in_analysis, na.rm = TRUE), "\n")
 cat("  Excluded (flagged):    ", sum(!CN_archive$included_in_analysis, na.rm = TRUE), "\n\n")
